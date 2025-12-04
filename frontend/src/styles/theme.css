@@ -1,0 +1,362 @@
+/* ============ LIGHT MODE (Default) ============ */
+
+:root {
+  /* Primary Colors */
+  --primary-color: #5a67d8;
+  --primary-hover: #4c51bf;
+  --primary-light: #edf2f7;
+
+  /* Background Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7fafc;
+  --bg-tertiary: #edf2f7;
+
+  /* Text Colors */
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-tertiary: #718096;
+  --text-light: #a0aec0;
+
+  /* Border Colors */
+  --border-color: #e2e8f0;
+  --border-light: #f0f4f8;
+
+  /* Status Colors */
+  --success-color: #38a169;
+  --warning-color: #f6ad55;
+  --danger-color: #f56565;
+  --info-color: #3182ce;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  /* Sidebar */
+  --sidebar-bg: #5a67d8;
+  --sidebar-text: #ffffff;
+  --sidebar-hover: rgba(255, 255, 255, 0.1);
+}
+
+html.dark-mode {
+  /* Primary Colors */
+  --primary-color: #6b82f6;
+  --primary-hover: #7c92fa;
+  --primary-light: #2d3748;
+
+  /* Background Colors */
+  --bg-primary: #1a202c;
+  --bg-secondary: #2d3748;
+  --bg-tertiary: #4a5568;
+
+  /* Text Colors */
+  --text-primary: #f7fafc;
+  --text-secondary: #e2e8f0;
+  --text-tertiary: #cbd5e0;
+  --text-light: #a0aec0;
+
+  /* Border Colors */
+  --border-color: #4a5568;
+  --border-light: #2d3748;
+
+  /* Status Colors */
+  --success-color: #48bb78;
+  --warning-color: #ed8936;
+  --danger-color: #f56565;
+  --info-color: #4299e1;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+
+  /* Sidebar */
+  --sidebar-bg: #2d3748;
+  --sidebar-text: #f7fafc;
+  --sidebar-hover: rgba(255, 255, 255, 0.1);
+}
+
+/* ============ GLOBAL STYLES ============ */
+
+html,
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ============ COMMON COMPONENTS ============ */
+
+.login-container,
+.register-container {
+  background-color: var(--bg-secondary);
+}
+
+.login-box,
+.register-box {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.login-box h1,
+.register-box h2 {
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  background-color: var(--bg-primary);
+}
+
+button,
+.btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.error-message {
+  background-color: rgba(245, 101, 101, 0.1);
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+.success-message {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+/* ============ SIDEBAR ============ */
+
+.sidebar,
+.navbar-sidebar {
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+}
+
+.sidebar a,
+.sidebar-item {
+  color: var(--sidebar-text);
+}
+
+.sidebar a:hover,
+.sidebar-item:hover {
+  background-color: var(--sidebar-hover);
+}
+
+/* ============ HEADER ============ */
+
+.header,
+.navbar,
+.top-bar {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+/* ============ TABLES ============ */
+
+table {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+table thead {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+table tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+table tbody tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+/* ============ CARDS ============ */
+
+.card,
+.panel,
+.box {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ============ MODALS ============ */
+
+.modal,
+.modal-content {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.modal-header {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* ============ FORMS ============ */
+
+label {
+  color: var(--text-primary);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ============ DROPDOWNS ============ */
+
+.dropdown-menu,
+.select-menu {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.dropdown-menu a,
+.dropdown-menu button {
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu button:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* ============ ALERTS ============ */
+
+.alert {
+  border: 1px solid var(--border-color);
+}
+
+.alert-danger {
+  background-color: rgba(245, 101, 101, 0.1);
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+.alert-success {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.alert-warning {
+  background-color: rgba(237, 137, 54, 0.1);
+  color: var(--warning-color);
+  border-color: var(--warning-color);
+}
+
+.alert-info {
+  background-color: rgba(50, 130, 206, 0.1);
+  color: var(--info-color);
+  border-color: var(--info-color);
+}
+
+/* ============ BADGES ============ */
+
+.badge,
+.tag {
+  background-color: var(--primary-light);
+  color: var(--text-primary);
+}
+
+/* ============ PAGINATION ============ */
+
+.pagination a,
+.pagination button {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.pagination a:hover,
+.pagination button:hover,
+.pagination .active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* ============ SCROLLBAR ============ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-light);
+}

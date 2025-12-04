@@ -1,0 +1,188 @@
+/* ============ FORCE THEME COLORS OVERRIDE ============ */
+/* This file ensures theme colors are applied across all elements */
+
+/* Force all backgrounds */
+.app-container,
+.container,
+.main-content,
+.page-container,
+.content {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Force all text colors */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary) !important;
+}
+
+p, span, div, li, label {
+  color: var(--text-primary) !important;
+}
+
+/* Force input styles */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+input[type="time"],
+select,
+textarea {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* Force button styles */
+button,
+input[type="button"],
+input[type="submit"],
+.btn {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+  border: none !important;
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+.btn:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+/* Force table styles */
+table {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+thead {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+tbody tr {
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+tbody tr:hover {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* Force card/panel styles */
+.card,
+.panel,
+.box,
+.container-body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.card-header,
+.panel-header {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Force modal styles */
+.modal,
+.modal-content,
+.modal-body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.modal-header {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Force dropdown styles */
+.dropdown-menu,
+.select-menu,
+.menu {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dropdown-item {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-primary) !important;
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Force alert/status colors */
+.alert,
+.message,
+.notification {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.alert-danger,
+.alert-error {
+  background-color: rgba(245, 101, 101, 0.1) !important;
+  color: var(--danger-color) !important;
+  border-color: var(--danger-color) !important;
+}
+
+.alert-success {
+  background-color: rgba(56, 161, 105, 0.1) !important;
+  color: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+}
+
+.alert-warning {
+  background-color: rgba(237, 137, 54, 0.1) !important;
+  color: var(--warning-color) !important;
+  border-color: var(--warning-color) !important;
+}
+
+/* Force form group styling */
+.form-group {
+  color: var(--text-primary) !important;
+}
+
+.form-group label {
+  color: var(--text-primary) !important;
+}
+
+/* Force borders */
+*[style*="border"] {
+  border-color: var(--border-color) !important;
+}
+
+/* Force link colors */
+a {
+  color: var(--primary-color) !important;
+}
+
+a:hover {
+  color: var(--primary-hover) !important;
+}
+
+/* Force list items */
+li {
+  color: var(--text-primary) !important;
+}
+
+/* Force badges */
+.badge,
+.tag,
+.label {
+  background-color: var(--primary-light) !important;
+  color: var(--text-primary) !important;
+}
