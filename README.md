@@ -1,67 +1,67 @@
-# EHR System – Hệ thống quản lý bệnh án điện tử
+# EHR System – Electronic Health Records Management
 
-Ứng dụng web quản lý **hồ sơ bệnh án điện tử (Electronic Health Records)** cho phòng khám. Hệ thống kết nối bệnh nhân, bác sĩ và quản trị viên trên một nền tảng: đặt lịch hẹn, ghi nhận bệnh án, xét nghiệm và đơn thuốc.
+A web application for managing **Electronic Health Records (EHR)** in a clinic. It connects patients, doctors, and administrators on one platform: appointments, medical records, lab tests, and prescriptions.
 
-## Tính năng
+## Features
 
-### Bệnh nhân
-- Đăng ký, đăng nhập, đổi mật khẩu
-- Đặt lịch hẹn và liên hệ bác sĩ, theo dõi trạng thái lịch hẹn
-- Xem hồ sơ sức khỏe: bệnh án, kết quả xét nghiệm, đơn thuốc
+### Patients
+- Register, log in, change password
+- Book appointments, contact doctors, and track appointment status
+- View health records: medical records, lab results, prescriptions
 
-### Bác sĩ
-- Dashboard tổng quan lịch hẹn và bệnh nhân trong ngày
-- Quản lý danh sách bệnh nhân
-- Tạo và cập nhật bệnh án
-- Chỉ định và nhập kết quả xét nghiệm
-- Kê đơn thuốc
+### Doctors
+- Dashboard with the day's appointments and patients
+- Manage patient list
+- Create and update medical records
+- Order lab tests and enter results
+- Write prescriptions
 
-### Quản trị viên
-- Quản lý người dùng và bác sĩ
-- Theo dõi hoạt động và nhật ký hệ thống
-- Báo cáo thống kê, cấu hình hệ thống
+### Administrators
+- Manage users and doctors
+- Monitor activity and system logs
+- Statistical reports and system settings
 
-### Bảo mật
-- Xác thực bằng **JWT**, mật khẩu băm bằng **bcrypt**
-- Phân quyền theo vai trò: `patient`, `doctor`, `admin`
-- Kiểm tra dữ liệu đầu vào bằng `express-validator` và `Joi`
+### Security
+- **JWT** authentication, passwords hashed with **bcrypt**
+- Role-based access control: `patient`, `doctor`, `admin`
+- Input validation with `express-validator` and `Joi`
 
-## Công nghệ
+## Tech Stack
 
-| Phần | Công nghệ |
+| Layer | Technologies |
 |---|---|
 | Frontend | React, React Router, Ant Design, Tailwind CSS, Axios, React Icons |
 | Backend | Node.js, Express, Sequelize ORM, JWT, bcrypt, Multer |
-| Cơ sở dữ liệu | PostgreSQL |
+| Database | PostgreSQL |
 
-## Mô hình dữ liệu
+## Data Model
 
-Các bảng chính (Sequelize models trong `backend/models/`):
+Main tables (Sequelize models in `backend/models/`):
 
 `User` · `Patient` · `Doctor` · `Appointment` · `MedicalRecord` · `MedicalHistory` · `VitalSigns` · `LabTest` · `Prescription` · `PatientDocument` · `Activity` · `SystemLog` · `SystemSettings` · `UserPreference`
 
 ## REST API
 
-Backend chạy tại `http://localhost:5000/api`. Các nhóm endpoint:
+The backend runs at `http://localhost:5000/api`. Endpoint groups:
 
-| Nhóm | Mô tả |
+| Group | Description |
 |---|---|
-| `/auth` | Đăng ký, đăng nhập |
-| `/patients` | Thông tin bệnh nhân |
-| `/doctors`, `/doctor` | Thông tin và dashboard bác sĩ |
-| `/appointments` | Lịch hẹn |
-| `/medical-records` | Bệnh án |
-| `/lab-tests` | Xét nghiệm |
-| `/prescriptions` | Đơn thuốc |
-| `/preferences` | Cài đặt người dùng |
-| `/admin` | Quản trị hệ thống |
+| `/auth` | Register, log in |
+| `/patients` | Patient information |
+| `/doctors`, `/doctor` | Doctor information and dashboard |
+| `/appointments` | Appointments |
+| `/medical-records` | Medical records |
+| `/lab-tests` | Lab tests |
+| `/prescriptions` | Prescriptions |
+| `/preferences` | User preferences |
+| `/admin` | System administration |
 
-## Cài đặt và chạy
+## Getting Started
 
-**Yêu cầu:** Node.js ≥ 16, PostgreSQL
+**Requirements:** Node.js ≥ 16, PostgreSQL
 
-### 1. Cơ sở dữ liệu
-Tạo database PostgreSQL. Có thể import sẵn schema và dữ liệu mẫu từ `db.sql` hoặc `backend/init-db.sql`. Khi khởi động, backend cũng tự đồng bộ các bảng bằng Sequelize.
+### 1. Database
+Create a PostgreSQL database. You can import the schema and sample data from `db.sql` or `backend/init-db.sql`. The backend also syncs tables with Sequelize on startup.
 
 ### 2. Backend
 ```bash
@@ -69,7 +69,7 @@ cd backend
 npm install
 ```
 
-Tạo file `backend/.env`:
+Create `backend/.env`:
 ```
 PORT=5000
 DB_HOST=localhost
@@ -83,7 +83,7 @@ CORS_ORIGIN=http://localhost:3000
 ```
 
 ```bash
-npm run seed     # (tùy chọn) tạo dữ liệu mẫu
+npm run seed     # (optional) sample data
 npm run dev
 ```
 
@@ -94,23 +94,23 @@ npm install
 npm start
 ```
 
-Mở `http://localhost:3000`.
+Open `http://localhost:3000`.
 
-## Cấu trúc thư mục
+## Project Structure
 
 ```
 ├── backend/
-│   ├── config/         # Kết nối PostgreSQL (Sequelize)
+│   ├── config/         # PostgreSQL connection (Sequelize)
 │   ├── controllers/
-│   ├── middleware/     # Xác thực JWT, phân quyền
+│   ├── middleware/     # JWT authentication, authorization
 │   ├── models/         # Sequelize models
 │   ├── routes/         # REST API
-│   ├── scripts/        # Script seed và tiện ích dữ liệu
+│   ├── scripts/        # Seed and data utility scripts
 │   └── server.js
 ├── frontend/src/
-│   ├── api/            # Gọi API
+│   ├── api/            # API calls
 │   ├── components/
 │   ├── context/        # Auth context
-│   └── pages/          # Trang cho bệnh nhân, bác sĩ, admin
-└── db.sql              # Schema và dữ liệu mẫu
+│   └── pages/          # Patient, doctor, and admin pages
+└── db.sql              # Schema and sample data
 ```
